@@ -1,31 +1,55 @@
 name: Lint and App Validation
 
-# CI: berjalan setiap push dan pull request.
-# Job "validate" dijadikan status check wajib di branch main (lihat docs/tutorial_deploy.md, Langkah 3),
-# sehingga hanya kode yang lolos yang bisa di-merge, lalu dideploy otomatis oleh Streamlit Community Cloud.
-
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install ruff pytest
-          pip install -r requirements.txt
-      - name: Validate Python modules compilation
-        run: python -m compileall src app.py
-      - name: Lint Python code with ruff
-        run: ruff check src app.py --select=E9,F63,F7,F82 --output-format=full
-      - name: Run tests
-        run: python -m pytest -q
-      - name: Check architecture documentation exists
+          python -m pip install -r requirements-dev.txt
+
+      - name: Check dependency compatibility
+        run: python -m pip check
+
+      - name: Validate Python compilation
+        run: |
+          python -m compileall -q src scripts tests app.py
+
+          if [ -d pages ]; then
+            python -m compileall -q pages
+          fi
+
+      - name: Lint Python code
+        run: |
+          python -m ruff check . \
+            --select=E9,F63,F7,F82 \
+            --output-format=full
+
+      - name: Run automated unit tests
+        run: python -m pytest -v
+
+      - name: Validate architecture documentation
         run: test -f docs/architecture.md
