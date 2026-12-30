@@ -14,7 +14,7 @@ Dashboard analitik interaktif untuk memahami pola waktu, wilayah, kondisi cuaca,
 | Dataset olahan (Hugging Face Datasets) | [Bejongs/us-accidents-cleaned](https://huggingface.co/datasets/Bejongs/us-accidents-cleaned) |
 | Dataset asli (Kaggle) | [US Accidents (2016–2023)](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents) |
 | Repository kelompok | [Bejongs/tugas2-abd-2026](https://github.com/Bejongs/tugas2-abd-2026) |
-| Video presentasi (3–4 menit) | Belum tersedia; tautan publik YouTube atau Google Drive wajib ditambahkan sebelum pengumpulan dan rilis final. |
+| Video presentasi (3–4 menit) | [Video Presentasi Kelompok Gutt — Google Drive](https://drive.google.com/drive/folders/1qQVNr1XVLW15tSzJmDpVSbuDXF9SnMKM?usp=sharing) |
 
 ## Anggota Kelompok dan Peran
 
