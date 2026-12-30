@@ -1,0 +1,199 @@
+{
+    "project": "US Accidents Severity Classification",
+    "created_at": "2026-12-30T15:31:53.896329",
+    "random_state": 42,
+    "target": "high_severity",
+    "target_definition": {
+        "0": "Severity 1-2",
+        "1": "Severity 3-4"
+    },
+    "sampling_method": "Proportional stratified sampling with deterministic hash",
+    "numeric_features": [
+        "month",
+        "day_of_week",
+        "hour",
+        "temperature_f",
+        "humidity_pct",
+        "visibility_mi",
+        "precipitation_in",
+        "crossing",
+        "junction",
+        "traffic_signal",
+        "stop",
+        "roundabout",
+        "bump"
+    ],
+    "categorical_features": [
+        "state",
+        "weather_condition",
+        "day_night"
+    ],
+    "data_splits": {
+        "train": {
+            "year_min": 2016,
+            "year_max": 2020,
+            "original_rows": 4155556,
+            "sampled_rows": 200000,
+            "original_distribution": {
+                "0": 2958775,
+                "1": 1196781
+            },
+            "sample_distribution": {
+                "0": 142401,
+                "1": 57599
+            }
+        },
+        "validation": {
+            "year_min": 2021,
+            "year_max": 2021,
+            "original_rows": 1563753,
+            "sampled_rows": 80000,
+            "original_distribution": {
+                "0": 1384779,
+                "1": 178974
+            },
+            "sample_distribution": {
+                "0": 70844,
+                "1": 9156
+            }
+        },
+        "test": {
+            "year_min": 2022,
+            "year_max": 2023,
+            "original_rows": 2009085,
+            "sampled_rows": 100000,
+            "original_distribution": {
+                "0": 1880793,
+                "1": 128292
+            },
+            "sample_distribution": {
+                "0": 93614,
+                "1": 6386
+            }
+        }
+    },
+    "selection_metric": "validation_f1_score",
+    "best_model": "logistic_regression",
+    "validation_results": {
+        "dummy_classifier": {
+            "accuracy": 0.8855,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "roc_auc": 0.5,
+            "average_precision": 0.1144,
+            "confusion_matrix": [
+                [
+                    70844,
+                    0
+                ],
+                [
+                    9156,
+                    0
+                ]
+            ],
+            "training_seconds": 3.1
+        },
+        "logistic_regression": {
+            "accuracy": 0.6787,
+            "precision": 0.1882,
+            "recall": 0.5453,
+            "f1_score": 0.2798,
+            "roc_auc": 0.6677,
+            "average_precision": 0.2188,
+            "confusion_matrix": [
+                [
+                    49302,
+                    21542
+                ],
+                [
+                    4163,
+                    4993
+                ]
+            ],
+            "training_seconds": 8.11
+        },
+        "decision_tree": {
+            "accuracy": 0.5964,
+            "precision": 0.1588,
+            "recall": 0.5877,
+            "f1_score": 0.25,
+            "roc_auc": 0.6263,
+            "average_precision": 0.1661,
+            "confusion_matrix": [
+                [
+                    42333,
+                    28511
+                ],
+                [
+                    3775,
+                    5381
+                ]
+            ],
+            "training_seconds": 5.15
+        }
+    },
+    "test_results": {
+        "dummy_classifier": {
+            "accuracy": 0.9361,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "roc_auc": 0.5,
+            "average_precision": 0.0639,
+            "confusion_matrix": [
+                [
+                    93614,
+                    0
+                ],
+                [
+                    6386,
+                    0
+                ]
+            ]
+        },
+        "logistic_regression": {
+            "accuracy": 0.6236,
+            "precision": 0.0911,
+            "recall": 0.5451,
+            "f1_score": 0.1561,
+            "roc_auc": 0.6206,
+            "average_precision": 0.1026,
+            "confusion_matrix": [
+                [
+                    58877,
+                    34737
+                ],
+                [
+                    2905,
+                    3481
+                ]
+            ]
+        },
+        "decision_tree": {
+            "accuracy": 0.517,
+            "precision": 0.09,
+            "recall": 0.7203,
+            "f1_score": 0.16,
+            "roc_auc": 0.6241,
+            "average_precision": 0.0925,
+            "confusion_matrix": [
+                [
+                    47104,
+                    46510
+                ],
+                [
+                    1786,
+                    4600
+                ]
+            ]
+        }
+    },
+    "versions": {
+        "duckdb": "2.0.1",
+        "polars": "2.2.0",
+        "numpy": "2.6.0",
+        "scikit_learn": "1.10.0"
+    },
+    "total_seconds": 22.47
+}
